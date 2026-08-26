@@ -94,8 +94,10 @@
   FontFace={l}{n}{Font=*},
   FontFace={l}{it}{Font=* Italic},
 ]
+
 %\setmathfont{Fira Math}
-\newfontfamily\roboto{Roboto}[
+
+\newfontfamily\inter{Inter}[
   Numbers={OldStyle},
   Scale={MatchLowercase},
   FontFace={l}{n}{Font=*},
@@ -198,8 +200,8 @@
 %-------------------------------------------------------------------------------
 %                Configuration for fonts
 %-------------------------------------------------------------------------------
-\newcommand*{\headerfont}{\roboto\selectfont}
-\newcommand*{\headerfontlight}{\roboto\fontseries{l}\selectfont}
+\newcommand*{\headerfont}{\inter\selectfont}
+\newcommand*{\headerfontlight}{\inter\fontseries{l}\selectfont}
 \newcommand*{\footerfont}{\sffamily}
 \newcommand*{\bodyfont}{\sffamily}
 \newcommand*{\bodyfontlight}{\sffamily\fontseries{l}\selectfont}
