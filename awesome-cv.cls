@@ -67,6 +67,8 @@
 \RequirePackage{etoolbox}
 % Needed to change line spacing in specific environment
 \RequirePackage{setspace}
+% better margin notes
+\RequirePackage{marginnote}
 % Needed to manage fonts
 \RequirePackage[quiet]{fontspec}
 % Better typography
@@ -90,7 +92,6 @@
   FontFace={l}{it}{Font=* Italic},
 ]
 \setmonofont{Source Code Pro}[
-  Scale={MatchLowercase},
   FontFace={l}{n}{Font=*},
   FontFace={l}{it}{Font=* Italic},
 ]
@@ -110,6 +111,7 @@
 % Needed to deal a paragraphs
 \RequirePackage{parskip}
 % Needed to deal hyperlink
+\PassOptionsToPackage{hyphens}{url}
 \RequirePackage[unicode,pdfpagelabels=false]{hyperref}
 \hypersetup{%
   %colorlinks=true, % makes it possible to change
@@ -126,11 +128,13 @@
 \RequirePackage{polyglossia}
   \setmainlanguage[variant=british]{english}
   \setotherlanguages{ngerman}
+% easily typing units
+\RequirePackage[mode=match]{siunitx}
 % nice quotation marks
 \RequirePackage{csquotes}
 % Print dates (it's necessary to load lang modules!)
 \RequirePackage[en-GB,de-DE]{datetime2}
-  \DTMlangsetup[en-GB]{ord=raise}
+  %\DTMlangsetup[en-GB]{ord=raise}
 % References
 \RequirePackage[
   style=authoryear,
@@ -215,9 +219,9 @@
 \newcommand*{\headerfirstnamestyle}[1]{{\fontsize{32pt}{1em}\headerfontlight\color{graytext} #1}}
 \newcommand*{\headerlastnamestyle}[1]{{\fontsize{32pt}{1em}\headerfont\bfseries\color{text} #1}}
 \newcommand*{\headerpositionstyle}[1]{{\fontsize{8pt}{1em}\bodyfont\scshape\color{awesome} #1}}
-\newcommand*{\headeraddressstyle}[1]{{\fontsize{8pt}{1em}\headerfont\itshape\color{graytext} #1}}
-\newcommand*{\headersocialstyle}[1]{{\fontsize{8pt}{1em}\headerfont\color{text} #1}}
-\newcommand*{\headerquotestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\itshape\color{text} #1}}
+\newcommand*{\headeraddressstyle}[1]{{\fontsize{8pt}{1em}\headerfont\color{graytext} #1}}
+\newcommand*{\headersocialstyle}[1]{{\fontsize{9pt}{1em}\headerfont\color{text} #1}}
+\newcommand*{\headerquotestyle}[1]{{\fontsize{8pt}{1em}\headerfont\itshape\color{graytext} #1}}
 \newcommand*{\footerstyle}[1]{{\fontsize{8pt}{1em}\footerfont\scshape\color{lighttext} #1}}
 \newcommand*{\sectionstyleface}[1]{{\fontsize{16pt}{1em}\bodyfont\bfseries #1}}
 \newcommand*{\sectionstyle}[1]{%
@@ -267,9 +271,9 @@
   \ifthenelse{\boolean{acvSectionColorHighlight}}{%
     \StrSplit{\@acvLetterSectionTmp}{3}{\acvLetterSectionStringAwesome}{\acvLetterSectionStringPlain}%
       \color{awesome}\lettersectionstyleface{\acvLetterSectionStringAwesome%
-      \color{text}{\acvLetterSectionStringPlain}}}%
-      {\color{text}\lettersectionstyleface{\@acvLetterSectionTmp}}}
-\newcommand*{\recipienttitlestyle}[1]{{\fontsize{10pt}{1em}\bodyfont\color{text} #1}}
+      \color{darktext}{\acvLetterSectionStringPlain}}}%
+      {\color{darktext}\lettersectionstyleface{\@acvLetterSectionTmp}}}
+\newcommand*{\recipienttitlestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\scshape\color{text} #1}}
 \newcommand*{\recipientaddressstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
 \newcommand*{\letterdatestyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\itshape\color{graytext} #1}}
 \newcommand*{\lettertitlestyle}[1]{{\fontsize{11pt}{1em}\bodyfontlight\bfseries\color{darktext} #1}}
@@ -277,6 +281,16 @@
 \newcommand*{\letternamestyle}[1]{{\fontsize{11pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
 \newcommand*{\letterenclosurestyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\itshape\color{graytext} #1}}
 
+% Source - https://tex.stackexchange.com/a/600
+% Posted by Vivi, modified by community. See post 'Timeline' for change history
+% Retrieved 2026-09-08, License - CC BY-SA 3.0
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemargin=\endlist
+
+% adjust marginnote style
+\renewcommand*{\marginfont}{\lettertextstyle\fontsize{8pt}{1em}\selectfont}
+\setlength{\marginparsep}{-3.1cm}  % gap between text and note
+\setlength{\marginparwidth}{3.2cm}  % width of the note area
 
 %-------------------------------------------------------------------------------
 %                Commands for personal information
@@ -879,7 +893,7 @@
   \vspace{5.4mm}
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} L{\linewidth - 4.5cm} R{4.5cm}}
     \recipienttitlestyle{\@recipientname} & \letterdatestyle{\@letterdate}
   \end{tabular*}
   \begin{singlespace}
